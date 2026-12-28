@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://njh63j3vggsb"]
+
+[ext_resource type="Texture2D" path="res://addons/godeco_ui/components/tooltip/tooltip_icon.svg" id="1_1bkvn"]
+[ext_resource type="PackedScene" uid="uid://begywa4esorqh" path="res://addons/godeco_ui/components/tooltip/tooltip.tscn" id="2_a2kx3"]
+
+[node name="TooltipBasicExample" type="Control" unique_id=2040516043]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1782706818]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_1bkvn")
+
+[node name="GodecoUiTooltip" parent="TextureRect" unique_id=153443821 instance=ExtResource("2_a2kx3")]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 112.0
+offset_right = 320.0
+offset_bottom = 112.0
+current_trigger_index = 0
+debug_hover_bridge = true
+side = 0
+
+[node name="Label" type="Label" parent="TextureRect/GodecoUiTooltip" unique_id=1070973473]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -49.5
+offset_top = -23.0
+offset_right = 49.5
+grow_horizontal = 2
+grow_vertical = 0
+text = "This is a basic tooltip!"
+horizontal_alignment = 1
+vertical_alignment = 1

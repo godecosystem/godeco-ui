@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bmjhksf52qsp3"]
+
+[node name="GodecoUiFloating" type="Control" unique_id=1311248066]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2

@@ -1,0 +1,10 @@
+config_version=5
+
+[application]
+
+config/name="Godeco UI"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godeco_ui/plugin.cfg")

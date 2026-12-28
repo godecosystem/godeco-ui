@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bedb62fet3g7x"]
+
+[ext_resource type="Texture2D" uid="uid://b48nu1iaa0qgk" path="res://addons/godeco_ui/components/tooltip/tooltip_icon.svg" id="1_vsdua"]
+[ext_resource type="PackedScene" uid="uid://begywa4esorqh" path="res://addons/godeco_ui/components/tooltip/tooltip.tscn" id="2_37up7"]
+[ext_resource type="Script" uid="uid://difx3ofungj1r" path="res://addons/godeco_ui/components/tooltip/examples/basic_animated/animated_tooltip.gd" id="3_4nwkr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lhhtt"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.15686275, 0.15686275, 0.15686275, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+
+[node name="AnimatedTooltipExample" type="TextureRect" unique_id=1782706818]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_vsdua")
+
+[node name="GodecoUiTooltip" parent="." unique_id=153443821 instance=ExtResource("2_37up7")]
+layout_mode = 0
+offset_left = 576.0
+offset_top = 256.0
+offset_right = 576.0
+offset_bottom = 256.0
+script = ExtResource("3_4nwkr")
+scale_initial = 0.9
+scale_end = 1.0
+alpha_initial = 0.0
+alpha_end = 1.0
+animation_duration = 0.1
+current_trigger_index = 0
+side = 0
+
+[node name="Label" type="Label" parent="GodecoUiTooltip" unique_id=1070973473]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -129.5
+offset_top = -39.0
+offset_right = 129.5
+theme_override_styles/normal = SubResource("StyleBoxFlat_lhhtt")
+text = "This is a basic animated tooltip!"
+horizontal_alignment = 1
+vertical_alignment = 1

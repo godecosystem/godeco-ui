@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://b37oh5kjmk2md"]
+
+[ext_resource type="PackedScene" uid="uid://begywa4esorqh" path="res://addons/godeco_ui/components/tooltip/tooltip.tscn" id="1_36l7m"]
+[ext_resource type="Script" uid="uid://dka5546hpmqkk" path="res://addons/godeco_ui/components/tooltip/examples/multiple_triggers/tooltip_multiple_triggers_example.gd" id="1_cnrfe"]
+[ext_resource type="Script" uid="uid://difx3ofungj1r" path="res://addons/godeco_ui/components/tooltip/examples/basic_animated/animated_tooltip.gd" id="3_71k5j"]
+[ext_resource type="Texture2D" path="res://addons/godeco_ui/components/tooltip/examples/multiple_triggers/bold.svg" id="4_06pbm"]
+[ext_resource type="Texture2D" path="res://addons/godeco_ui/components/tooltip/examples/multiple_triggers/italic.svg" id="5_gqyd1"]
+[ext_resource type="Texture2D" path="res://addons/godeco_ui/components/tooltip/examples/multiple_triggers/underline.svg" id="6_387mh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06pbm"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.15686275, 0.15686275, 0.15686275, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gqyd1"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.15686275, 0.15686275, 0.15686275, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_06pbm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gqyd1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_387mh"]
+
+[node name="TooltipMultipleAnchorsExample" type="PanelContainer" unique_id=1845284989]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.0
+offset_top = -26.0
+offset_right = 62.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_06pbm")
+script = ExtResource("1_cnrfe")
+
+[node name="GodecoUiTooltip" parent="." unique_id=1140384801 instance=ExtResource("1_36l7m")]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("3_71k5j")
+scale_initial = 0.9
+scale_end = 1.0
+alpha_initial = 0.0
+alpha_end = 1.0
+animation_duration = 0.1
+trigger_node_paths = Array[NodePath]([])
+trigger_container_paths = Array[NodePath]([NodePath("../Container")])
+current_trigger_index = 0
+debug_hover_bridge = true
+side = 0
+side_offset = 16.0
+
+[node name="Label" type="Label" parent="GodecoUiTooltip" unique_id=1624773442]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -66.5
+offset_top = -39.0
+offset_right = 66.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_gqyd1")
+text = "Italic"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="GodecoUiTooltip/Label" unique_id=1543419826]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -0.5
+offset_top = -7.0
+offset_right = 7.5
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = 0.7853982
+
+[node name="Container" type="HBoxContainer" parent="." unique_id=1245560197]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+metadata/_edit_group_ = true
+
+[node name="Bold" type="Button" parent="Container" unique_id=767342115]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_06pbm")
+icon = ExtResource("4_06pbm")
+icon_alignment = 1
+
+[node name="Italic" type="Button" parent="Container" unique_id=1263904219]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gqyd1")
+icon = ExtResource("5_gqyd1")
+icon_alignment = 1
+
+[node name="Underline" type="Button" parent="Container" unique_id=11696746]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_387mh")
+icon = ExtResource("6_387mh")
+icon_alignment = 1

@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://b3v28hmv2ihic"]
+
+[ext_resource type="Texture2D" uid="uid://b48nu1iaa0qgk" path="res://addons/godeco_ui/components/tooltip/tooltip_icon.svg" id="1_bxaev"]
+[ext_resource type="PackedScene" uid="uid://begywa4esorqh" path="res://addons/godeco_ui/components/tooltip/tooltip.tscn" id="2_nqrq2"]
+
+[node name="NestedTooltipExample" type="TextureRect" unique_id=1782706818]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_bxaev")
+
+[node name="GodecoUiTooltip" parent="." unique_id=153443821 instance=ExtResource("2_nqrq2")]
+layout_mode = 0
+offset_left = 576.0
+offset_top = 300.0
+offset_right = 576.0
+offset_bottom = 300.0
+current_trigger_index = 0
+side = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="GodecoUiTooltip" unique_id=1072626396]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -95.5
+offset_top = -23.0
+offset_right = 95.5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GodecoUiTooltip/PanelContainer" unique_id=1840967261]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GodecoUiTooltip/PanelContainer/HBoxContainer" unique_id=48848662]
+layout_mode = 2
+text = "I am a tooltip!"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="GodecoUiTooltip/PanelContainer/HBoxContainer" unique_id=1611106370]
+self_modulate = Color(0, 1, 1, 1)
+layout_mode = 2
+bbcode_enabled = true
+text = "[u]Hover me![/u]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GodecoUiTooltip" parent="GodecoUiTooltip/PanelContainer/HBoxContainer/RichTextLabel" unique_id=542328656 instance=ExtResource("2_nqrq2")]
+layout_mode = 0
+offset_left = 631.5
+offset_top = 273.0
+offset_right = 631.5
+offset_bottom = 273.0
+current_trigger_index = 0
+side = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="GodecoUiTooltip/PanelContainer/HBoxContainer/RichTextLabel/GodecoUiTooltip" unique_id=1822935258]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -23.0
+offset_right = 124.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GodecoUiTooltip/PanelContainer/HBoxContainer/RichTextLabel/GodecoUiTooltip/PanelContainer" unique_id=352289835]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GodecoUiTooltip/PanelContainer/HBoxContainer/RichTextLabel/GodecoUiTooltip/PanelContainer/HBoxContainer" unique_id=750517694]
+layout_mode = 2
+text = "I am a nested tooltip!"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="GodecoUiTooltip/PanelContainer/HBoxContainer/RichTextLabel/GodecoUiTooltip/PanelContainer/HBoxContainer" unique_id=740623756]
+self_modulate = Color(0, 1, 1, 1)
+layout_mode = 2
+bbcode_enabled = true
+text = "[u]Hover me![/u]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GodecoUiTooltip" parent="GodecoUiTooltip/PanelContainer/HBoxContainer/RichTextLabel/GodecoUiTooltip/PanelContainer/HBoxContainer/RichTextLabel" unique_id=259189506 instance=ExtResource("2_nqrq2")]
+layout_mode = 0
+offset_left = 715.5
+offset_top = 246.0
+offset_right = 715.5
+offset_bottom = 246.0
+current_trigger_index = 0
+side = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="GodecoUiTooltip/PanelContainer/HBoxContainer/RichTextLabel/GodecoUiTooltip/PanelContainer/HBoxContainer/RichTextLabel/GodecoUiTooltip" unique_id=154946250]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -108.5
+offset_top = -23.0
+offset_right = 108.5
+
+[node name="Label" type="Label" parent="GodecoUiTooltip/PanelContainer/HBoxContainer/RichTextLabel/GodecoUiTooltip/PanelContainer/HBoxContainer/RichTextLabel/GodecoUiTooltip/PanelContainer" unique_id=1274952540]
+layout_mode = 2
+text = "I am another nested tooltip!"
+horizontal_alignment = 1
+vertical_alignment = 1

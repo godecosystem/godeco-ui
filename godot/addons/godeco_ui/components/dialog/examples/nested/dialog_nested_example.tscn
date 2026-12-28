@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://cp17kxa5tby6q"]
+
+[ext_resource type="PackedScene" path="res://addons/godeco_ui/components/dialog/dialog.tscn" id="1"]
+
+[node name="DialogNestedExample" type="Control" unique_id=239398071]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OpenButton" type="Button" parent="." unique_id=460037688]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -17.5
+offset_right = 70.0
+offset_bottom = 17.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Open menu"
+
+[node name="Dialog" parent="." unique_id=293751539 instance=ExtResource("1")]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -90.0
+offset_right = 140.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+trigger_node_paths = Array[NodePath]([NodePath("../OpenButton")])
+close_on_outside_click = false
+close_on_escape = false
+
+[node name="Panel" type="PanelContainer" parent="Dialog" unique_id=726851572]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Dialog/Panel" unique_id=453011782]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Dialog/Panel/VBox" unique_id=2137217355]
+layout_mode = 2
+text = "Pause menu"
+
+[node name="Resume" type="Button" parent="Dialog/Panel/VBox" unique_id=1019546840]
+layout_mode = 2
+text = "Resume"
+
+[node name="Quit" type="Button" parent="Dialog/Panel/VBox" unique_id=1738993813]
+layout_mode = 2
+text = "Quit..."
+
+[node name="Confirmation" parent="Dialog" unique_id=1991325627 instance=ExtResource("1")]
+process_mode = 3
+layout_mode = 0
+offset_left = 80.0
+offset_top = 70.0
+offset_right = 320.0
+offset_bottom = 200.0
+trigger_node_paths = Array[NodePath]([NodePath("../Panel/VBox/Quit")])
+close_on_outside_click = false
+close_on_escape = false
+
+[node name="Panel" type="PanelContainer" parent="Dialog/Confirmation" unique_id=1684001921]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Dialog/Confirmation/Panel" unique_id=1372614975]
+layout_mode = 2
+
+[node name="Prompt" type="Label" parent="Dialog/Confirmation/Panel/VBox" unique_id=978364118]
+layout_mode = 2
+text = "Are you sure?"
+
+[node name="Cancel" type="Button" parent="Dialog/Confirmation/Panel/VBox" unique_id=1544828336]
+layout_mode = 2
+text = "Cancel"
+
+[connection signal="pressed" from="Dialog/Panel/VBox/Resume" to="Dialog" method="dismiss"]
+[connection signal="pressed" from="Dialog/Confirmation/Panel/VBox/Cancel" to="Dialog/Confirmation" method="dismiss"]

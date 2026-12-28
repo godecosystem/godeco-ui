@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://begywa4esorqh"]
+
+[ext_resource type="Script" uid="uid://c15txxaly3psa" path="res://addons/godeco_ui/components/tooltip/tooltip.gd" id="1"]
+
+[node name="GodecoUiTooltip" type="Control" unique_id=586812947]
+process_mode = 3
+top_level = true
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 1
+script = ExtResource("1")
