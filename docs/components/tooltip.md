@@ -1,37 +1,109 @@
 ---
 title: Tooltip
-description: Configure tooltip triggers, visibility behavior, and positioning.
+description: Show hover and focus hints beside any Control with GodecoUiTooltip.
 ---
 
-`GodecoUiTooltip` is a headless floating Control. Add it beneath a trigger Control and add your own Control content beneath the tooltip. The default trigger path is the parent (`..`). The tooltip supplies interaction and positioning, not a built-in visual panel.
+## Why use a tooltip
 
-## Triggers
+Use a tooltip to explain a button, icon, or setting without taking up screen space until the player hovers over it or selects it with a keyboard or gamepad.
 
-By default, hovering or focusing the trigger opens the tooltip; leaving or unfocusing it closes the tooltip. Use `trigger_node_paths` to set the trigger Controls explicitly. `trigger_container_paths` registers each direct Control child of the listed containers.
+`GodecoUiTooltip` handles when the tooltip opens, when it closes, and how it stays inside the screen. It does not draw a panel or box—you add your own `Control` nodes underneath it for the visuals.
 
-For Controls created at runtime, use `register_trigger()` and `unregister_trigger()`. Use `register_trigger_container()` and `unregister_trigger_container()` to track a container's existing and future direct Control children. Explicit registrations persist when the tooltip or trigger re-enters the scene tree.
+## Set up a tooltip
 
-`current_trigger_index` selects the active registered trigger; `-1` means no active trigger. `get_active_trigger()` returns the active Control. Set `position_node` to use a different Control as the position anchor; triggers continue to govern opening and closing. If the position node is unset or leaves the scene tree, positioning falls back to the active trigger.
+<!-- godeco:steps -->
 
-## Behavior settings
+1. **Add `GodecoUiTooltip` under your trigger**
 
-| Setting | Default | Behavior |
+   Add a `GodecoUiTooltip` node as a child of the `Button` or other `Control` that should open it. By default, the tooltip uses its parent (`..`) as its trigger.
+
+2. **Add your tooltip visuals as a child**
+
+   Add a `Control` node—such as a `PanelContainer` with a `Label` inside—as a direct child of `GodecoUiTooltip`. That first direct `Control` child sets the tooltip's size.
+
+3. **Preview and adjust placement**
+
+   In the editor, `open` starts as `true` so you can see where the tooltip appears while designing your UI. Adjust `side`, `side_offset`, and alignment in the Inspector. When the game runs, the tooltip automatically starts closed.
+
+## Set up triggers
+
+By default, moving the mouse over the trigger or focusing it with the keyboard or gamepad opens the tooltip, and moving away or unfocusing closes it. You can also share one tooltip across multiple triggers:
+
+- **Scene nodes:** Add triggers to `trigger_node_paths` in the Inspector.
+- **Containers of triggers:** Add a container (like an `HBoxContainer` toolbar) to `trigger_container_paths` so every direct `Control` child inside it becomes a trigger.
+- **Nodes created at runtime:** Call `register_trigger()` and `unregister_trigger()` for individual Controls, or `register_trigger_container()` and `unregister_trigger_container()` to automatically track a container's current and future direct `Control` children. Explicitly registered triggers stay registered even if the tooltip or trigger leaves and re-enters the scene tree.
+
+Use `current_trigger_index` to pick which registered trigger is active (`-1` means none), or call `get_active_trigger()` from code to see which `Control` opened the tooltip.
+
+If you want the tooltip to appear next to a different `Control` than the one the player hovered over, assign that node to `position_node`. Your registered triggers still control when the tooltip opens and closes. If `position_node` is empty or removed from the scene tree, the tooltip falls back to the active trigger.
+
+## Configure tooltip behavior
+
+| Setting | Default | What it does |
 | --- | --- | --- |
-| `open` | `true` in the editor | At runtime, reads the resolved open state and can be set to request opening or closing. Editor preview state resets at runtime. |
-| `disabled` | `false` | Prevents opening and immediately closes an open tooltip when enabled. |
-| `open_delay` | `0` seconds | Wait after a trigger is entered or focused before opening. |
-| `close_delay` | `0` seconds | Wait after the trigger is left or unfocused before closing. |
-| `close_on_click` | `false` | Closes an open tooltip when a trigger receives a mouse-button press. |
-| `hover_bridge` | `true` | Keeps the tooltip open while the pointer crosses the gap between its trigger and content. |
-| `hover_bridge_handoff_delay` | `0.05` seconds | Delay before another trigger can take over while the pointer is in an existing tooltip's bridge. |
-| `debug_hover_bridge` | `false` | Draws the internal hover-bridge polygon for debugging. |
+| `open` | `true` in editor | Previews the tooltip in the editor. At runtime, it starts closed, reports whether the tooltip is currently open, and can be set to open or close it. |
+| `disabled` | `false` | Stops the tooltip from opening. Turning this on closes the tooltip right away if it is open. |
+| `open_delay` | `0` s | Waits this many seconds after the player hovers over or focuses a trigger before opening. |
+| `close_delay` | `0` s | Waits this many seconds after the player leaves or unfocuses a trigger before closing. |
+| `close_on_click` | `false` | Closes an open tooltip when the player clicks a trigger with the mouse. |
+| `hover_bridge` | `true` | Keeps the tooltip open while the player moves the mouse across the small gap between the trigger and the tooltip content. |
+| `hover_bridge_handoff_delay` | `0.05` s | Brief pause before a nearby trigger can take over while the mouse is crossing the gap toward an open tooltip. |
+| `debug_hover_bridge` | `false` | Draws the invisible hover-bridge area on screen so you can inspect mouse movement while debugging. |
 
-`popup()` and `dismiss()` request opening or closing. An active registered trigger is required for `popup()` to open the tooltip. An optional delay argument overrides the corresponding configured delay; when omitted, `open_delay` or `close_delay` is used. At runtime, `open` is false during the opening delay and remains true through the closing delay.
+## Open and close from code
 
-## Signals and visibility
+Call `popup()` to open the tooltip and `dismiss()` to close it. The tooltip must have an active registered trigger for `popup()` to open it.
 
-The tooltip emits `before_open` and `before_close` before the corresponding transition. `opened_by(trigger)` reports the trigger that opened it or became active while it was open. `active_trigger_changed(previous, current)` reports a change of active trigger, and `open_changed(value)` reports a resolved state change.
+You can pass a custom delay in seconds—such as `popup(0.2)` or `dismiss(0.0)`—to override `open_delay` or `close_delay` for that call. At runtime, `open` stays `false` while waiting out `open_delay` and stays `true` until `close_delay` finishes.
 
-Without an `opened` listener, the tooltip shows itself when open; without a `closed` listener, it hides itself when closed. Connect `opened` or `closed` when taking responsibility for showing, hiding, or animating your own content. Those signals are emitted when connected. The inherited `position_changed` signal is emitted after a positioning update.
+## Signals and animations
 
-For side, alignment, offset, and collision settings shared with popovers, see [Floating positioning](../positioning/floating-positioning.md).
+| Signal | When it fires |
+| --- | --- |
+| `before_open` | Right before the tooltip starts opening. |
+| `opened` | When the tooltip opens. Use this to play an enter animation. |
+| `opened_by(trigger)` | When a trigger opens the tooltip, or when another trigger takes over while it is already open. |
+| `before_close` | Right before the tooltip starts closing. |
+| `closed` | When the tooltip finishes closing. Use this to play an exit animation. |
+| `open_changed(value)` | Whenever the tooltip's open state changes (`true` or `false`). |
+| `active_trigger_changed(previous, current)` | Whenever a different registered trigger becomes active. |
+| `position_changed` | Inherited from floating positioning; fires after the tooltip updates its screen position. |
+
+> [!IMPORTANT]
+> By default, the tooltip shows and hides itself automatically. As soon as you connect a function to `opened`, **your script** is responsible for calling `show()`. Likewise, if you connect a function to `closed`, **your script** is responsible for calling `hide()`.
+
+This example fades a tooltip in and out using named functions connected to `opened` and `closed`:
+
+```gdscript
+extends Control
+
+@onready var tooltip: GodecoUiTooltip = $Button/GodecoUiTooltip
+var _tween: Tween
+
+
+func _ready() -> void:
+	tooltip.opened.connect(_on_tooltip_opened)
+	tooltip.closed.connect(_on_tooltip_closed)
+
+
+func _on_tooltip_opened() -> void:
+	_stop_tween()
+	tooltip.modulate.a = 0.0
+	tooltip.show()
+	_tween = create_tween()
+	_tween.tween_property(tooltip, "modulate:a", 1.0, 0.12)
+
+
+func _on_tooltip_closed() -> void:
+	_stop_tween()
+	_tween = create_tween()
+	_tween.tween_property(tooltip, "modulate:a", 0.0, 0.10)
+	_tween.tween_callback(tooltip.hide)
+
+
+func _stop_tween() -> void:
+	if _tween != null and _tween.is_running():
+		_tween.kill()
+```
+
+For settings that control which side the tooltip appears on, how it aligns, and how it stays inside the screen, see [Floating positioning](../positioning/floating-positioning.md).

@@ -1,11 +1,13 @@
 ---
-title: Introduction
-description: Headless UI components for Godot.
+title: Godeco UI
+description: Tooltip, popover, and dialog nodes for Godot that handle interaction while you design the visuals.
 ---
 
-Godeco UI provides headless Godot 4.8 UI components, including a tooltip, a popover, a dialog, and a floating-positioning base.
+## Why use Godeco UI
 
-The components provide interaction and positioning, not a built-in visual theme. Add your own Control content and visuals.
+Building tooltips, popovers, and dialogs from scratch in Godot means writing the same tricky logic over and over: keeping floating panels inside the screen, closing menus on Escape or outside clicks, and keeping keyboard and gamepad focus where players expect it.
+
+Godeco UI gives you ready-made nodes that handle all of that interaction and placement for you. They do not force a visual theme or built-in panel—you add your own `Control` nodes for the look and layout of your game.
 
 ## Getting started
 
@@ -20,4 +22,4 @@ The components provide interaction and positioning, not a built-in visual theme.
 
 ## Positioning
 
-- [Floating positioning](positioning/floating-positioning.md)
+- [Floating Positioning](positioning/floating-positioning.md)

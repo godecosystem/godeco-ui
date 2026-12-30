@@ -18,7 +18,7 @@ jobs:
           GH_TOKEN: ${{ secrets.DOCS_DISPATCH_TOKEN }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            echo "::error::Set the DOCS_DISPATCH_TOKEN secret to a token with contents write on godecosystem/godeco-docs."
+            echo "::error::Set the DOCS_DISPATCH_TOKEN secret to a token with contents write on godecosystem/godeco-site."
             exit 1
           fi
-          gh api --silent --method POST repos/godecosystem/godeco-docs/dispatches -f event_type=addon-release
+          gh api --silent --method POST repos/godecosystem/godeco-site/dispatches -f event_type=addon-release
