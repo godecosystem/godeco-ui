@@ -351,7 +351,7 @@ func _check_basic_example() -> void:
 	_check(dialog.open, "The basic example's open button must open its dialog.")
 	await process_frame
 	await process_frame
-	_click(scene.get_node("Dialog/Panel/VBox/Resume") as Control)
+	_click(scene.get_node("Dialog/PanelContainer/VBox/Resume") as Control)
 	_check(not dialog.open, "The basic example's resume button must close its dialog.")
 	scene.queue_free()
 	await process_frame
@@ -374,13 +374,14 @@ func _check_nested_example() -> void:
 	await process_frame
 	await process_frame
 	_click_at(Vector2(10, 10))
-	_check(dialog.open and not confirmation.open, "Clicking outside must close only the nested confirmation.")
-	_click(scene.get_node("Dialog/Panel/VBox/Quit") as Control)
-	await process_frame
-	await process_frame
+	_check(dialog.open and confirmation.open, "Clicking outside must not close the nested example when dismissal is disabled.")
+	_action("ui_cancel")
+	_check(dialog.open and confirmation.open, "Escape must not close the nested example when dismissal is disabled.")
 	_click(scene.get_node("Dialog/Confirmation/Panel/VBox/Cancel") as Control)
 	_check(dialog.open and not confirmation.open, "The nested example's cancel button must close only the confirmation.")
 	await process_frame
+	_click_at(Vector2(10, 10))
+	_check(dialog.open, "Clicking outside must not close the parent dialog when dismissal is disabled.")
 	_click(scene.get_node("Dialog/Panel/VBox/Resume") as Control)
 	_check(not dialog.open, "The nested example's resume button must close the parent dialog.")
 	scene.queue_free()

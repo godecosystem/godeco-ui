@@ -1,0 +1,24 @@
+name: Rebuild documentation
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch docs rebuild
+        env:
+          GH_TOKEN: ${{ secrets.DOCS_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Set the DOCS_DISPATCH_TOKEN secret to a token with contents write on godecosystem/godeco-docs."
+            exit 1
+          fi
+          gh api --silent --method POST repos/godecosystem/godeco-docs/dispatches -f event_type=addon-release

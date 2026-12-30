@@ -1,0 +1,84 @@
+name: Test and build
+
+on:
+  push:
+  pull_request:
+  workflow_call:
+    inputs:
+      version:
+        description: Version to stamp into the packaged plugin
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.8.0
+          use-dotnet: false
+          include-templates: false
+      - name: Import project
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --path godot --editor --quit 2>&1 | tee "$RUNNER_TEMP/godeco-ui-import.log"
+          if grep -Eq '^(SCRIPT ERROR|ERROR):' "$RUNNER_TEMP/godeco-ui-import.log"; then
+            echo "::error::Godot reported errors while importing the project."
+            exit 1
+          fi
+      - name: Run UI probes
+        shell: bash
+        run: |
+          set -euo pipefail
+          for probe in \
+            tooltip/tests/hover-bridge-probe.gd \
+            tooltip/tests/open-state-probe.gd \
+            tooltip/tests/position-node-probe.gd \
+            tooltip/tests/startup-visibility-probe.gd \
+            popover/tests/popover-probe.gd \
+            dialog/tests/dialog-probe.gd; do
+            godot --headless --path godot --script "res://addons/godeco_ui/components/$probe" 2>&1 | tee "$RUNNER_TEMP/godeco-ui-probe.log"
+            if grep -Eq '^(SCRIPT ERROR|ERROR):' "$RUNNER_TEMP/godeco-ui-probe.log"; then
+              echo "::error::Godot reported errors while running $probe."
+              exit 1
+            fi
+          done
+      - name: Package addon
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          staging="$(mktemp -d)"
+          trap 'rm -rf "$staging"' EXIT
+          mkdir -p "$staging/addons"
+          cp -a godot/addons/godeco_ui "$staging/addons/"
+          plugin="$staging/addons/godeco_ui/plugin.cfg"
+          count="$(grep -Ec '^version="[^"]*"$' "$plugin" || true)"
+          if [[ "$count" != "1" ]]; then
+            echo "::error::Expected exactly one version in plugin.cfg."
+            exit 1
+          fi
+          version="$RELEASE_VERSION"
+          if [[ -z "$version" ]]; then
+            version="$(sed -n 's/^version="\([^"]*\)"$/\1/p' "$plugin")"
+          fi
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Invalid package version: $version"
+            exit 1
+          fi
+          sed -i "s/^version=\"[^\"]*\"$/version=\"$version\"/" "$plugin"
+          cd "$staging"
+          zip -qr "$RUNNER_TEMP/godeco-ui.zip" addons
+      - uses: actions/upload-artifact@v4
+        with:
+          name: godeco-ui-package
+          path: ${{ runner.temp }}/godeco-ui.zip
+          if-no-files-found: error

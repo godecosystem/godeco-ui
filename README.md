@@ -28,6 +28,8 @@ Dialog examples:
 
 ## Testing
 
+The GitHub Actions workflow runs the component probes and uploads a packaged addon.
+
 Import the standalone project first, then run its component probes with Godot 4.8:
 
 ```powershell
@@ -39,3 +41,10 @@ godot --headless --path godot --script res://addons/godeco_ui/components/tooltip
 godot --headless --path godot --script res://addons/godeco_ui/components/popover/tests/popover-probe.gd
 godot --headless --path godot --script res://addons/godeco_ui/components/dialog/tests/dialog-probe.gd
 ```
+
+## Releases
+
+Run **Prepare release** manually on `main` to test and create a draft release; review and publish it on GitHub.
+The first release is `v1.0.0`; later versions follow Conventional Commits, with other changes defaulting to a patch.
+The packaged plugin is stamped with the release version without changing the source.
+Resolve existing drafts or conflicting tags before preparing another release.
