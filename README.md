@@ -1,6 +1,16 @@
 ## Godeco UI
 
-Use Godeco UI when your game needs tooltips, popovers, or dialogs without writing the repetitive code that opens, closes, focuses, and positions them. Godeco UI handles the interaction rules while you build the panels, text, and buttons using normal Godot `Control` nodes.
+Every game eventually needs hover hints, small pop-up menus, or confirmation dialogs—and every time, you end up re-coding the same open/close rules, screen-edge positioning, Escape dismissal, and keyboard/gamepad focus trapping. **Godeco UI** handles those interaction rules for **Godot 4.8** while staying completely out of the way of your art style.
+
+Each Godeco UI node is unstyled ("bring your own visuals"): it manages the behavior while you build the panels, text, and buttons using normal Godot `Control` nodes.
+
+## What is included
+
+| Component | Best for | Key behavior |
+| --- | --- | --- |
+| **Tooltip** (`GodecoUiTooltip`) | Short hints for buttons, icons, or stats | Opens on mouse hover or keyboard/gamepad focus, stays inside the screen, and closes on leave or unfocus. |
+| **Popover** (`GodecoUiPopover`) | Small menus, filters, or quick settings beside a button | Opens on click or `ui_accept`, supports shared triggers, closes on Escape or outside click, and traps focus when focusable children exist. |
+| **Dialog** (`GodecoUiDialog`) | Confirmation prompts, pause menus, or alerts | Opens from triggers or `popup()`, blocks clicks and key presses behind it, supports nested top-down dismissal, and traps focus until closed. |
 
 ## Install the addon
 
@@ -8,7 +18,7 @@ Use Godeco UI when your game needs tooltips, popovers, or dialogs without writin
 
 1. **Copy the addon folder**
 
-   Copy `godot/addons/godeco_ui` into your project's `addons` folder so the path is `res://addons/godeco_ui`.
+   Download a release ZIP or copy `godot/addons/godeco_ui` into your project's `addons` folder so the path is `res://addons/godeco_ui`.
 
 2. **Enable the plugin in Godot 4.8**
 
@@ -51,9 +61,17 @@ Dialog examples:
 - [Nested confirmation](godot/addons/godeco_ui/components/dialog/examples/nested/dialog_nested_example.tscn)
 - [Backdrop overlay](godot/addons/godeco_ui/components/dialog/examples/overlay/dialog_overlay_example.tscn)
 
+## Documentation
+
+Read the full guides on the [Godecosystem documentation site](https://godecosystem.github.io/godecosystem/docs/ui), or browse them in this repository:
+
+- [Introduction](docs/getting-started/introduction.md) — understand how Godeco UI works and choose the right component.
+- [Quick Start](docs/getting-started/installation.md) — install and enable the addon.
+- [Tooltip](docs/components/tooltip.md), [Popover](docs/components/popover.md), [Dialog](docs/components/dialog.md), and [Floating positioning](docs/positioning/floating-positioning.md) — full component guides.
+
 ## Run the component checks
 
-The GitHub Actions workflow runs the component checks and uploads a packaged addon. To run the checks yourself, first import the standalone project with Godot 4.8. Then run:
+The GitHub Actions workflow runs the component checks and uploads a packaged addon. To run the checks yourself, first import the standalone project with Godot 4.8 from the repository root, then run:
 
 ```powershell
 godot --headless --path godot --editor --quit
@@ -70,3 +88,7 @@ godot --headless --path godot --script res://addons/godeco_ui/components/dialog/
 On the `main` branch, run **Prepare release** manually to test the addon and create a draft release. Review and publish the draft on GitHub.
 
 The first release is `v1.0.0`. Later release versions follow Conventional Commits; changes that do not specify a release type default to a patch release. The release workflow adds the version to the packaged plugin without changing the source files. Resolve any existing draft release or conflicting tag before preparing another release.
+
+## Part of Godecosystem
+
+Godeco UI is part of the [Godecosystem](https://github.com/godecosystem) suite of Godot 4.8 addons: [Commands](https://github.com/godecosystem/godeco-commands), [Git Version](https://github.com/godecosystem/godeco-git-version), [Router](https://github.com/godecosystem/godeco-router), [Settings](https://github.com/godecosystem/godeco-settings), and [UI](https://github.com/godecosystem/godeco-ui).
