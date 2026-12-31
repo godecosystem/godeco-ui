@@ -3,6 +3,9 @@ title: Dialog
 description: Build confirmation prompts, pause menus, and alerts that block background UI input with GodecoUiDialog.
 ---
 
+<!-- godeco:example -->
+[Basic dialog](../../godot/addons/godeco_ui/components/dialog/examples/basic)
+
 ## Why use a dialog
 
 Use a dialog when the player needs to confirm an action, read an important message, or interact with a menu before returning to the UI behind it.

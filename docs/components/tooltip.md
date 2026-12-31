@@ -3,6 +3,9 @@ title: Tooltip
 description: Show hover and focus hints beside any Control with GodecoUiTooltip.
 ---
 
+<!-- godeco:example -->
+[Basic tooltip](../../godot/addons/godeco_ui/components/tooltip/examples/basic)
+
 ## Why use a tooltip
 
 Use a tooltip to explain a button, icon, or setting without taking up screen space until the player hovers over it or selects it with a keyboard or gamepad.
@@ -32,6 +35,8 @@ By default, moving the mouse over the trigger or focusing it with the keyboard o
 - **Scene nodes:** Add triggers to `trigger_node_paths` in the Inspector.
 - **Containers of triggers:** Add a container (like an `HBoxContainer` toolbar) to `trigger_container_paths` so every direct `Control` child inside it becomes a trigger.
 - **Nodes created at runtime:** Call `register_trigger()` and `unregister_trigger()` for individual Controls, or `register_trigger_container()` and `unregister_trigger_container()` to automatically track a container's current and future direct `Control` children. Explicitly registered triggers stay registered even if the tooltip or trigger leaves and re-enters the scene tree.
+
+Clicking a trigger does not keep its tooltip open after the mouse moves away, even if the button still has focus. Keyboard or gamepad focus keeps the tooltip open until the trigger loses focus.
 
 Use `current_trigger_index` to pick which registered trigger is active (`-1` means none), or call `get_active_trigger()` from code to see which `Control` opened the tooltip.
 

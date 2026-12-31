@@ -3,6 +3,9 @@ title: Popover
 description: Show interactive floating menus and quick settings beside a trigger with GodecoUiPopover.
 ---
 
+<!-- godeco:example -->
+[Basic popover](../../godot/addons/godeco_ui/components/popover/examples/basic)
+
 ## Why use a popover
 
 Use a popover when you want a small menu, filter list, or set of quick controls to appear right next to a button without switching screens or blocking the whole game.
@@ -61,6 +64,8 @@ If the player activates a **different** registered trigger while the popover is 
 When a popover opens, focus automatically moves to the first child `Control` inside it that can receive focus (such as a `Button` or `LineEdit`).
 
 With `trap_focus` turned on, pressing `Tab` or `Shift+Tab` cycles through the focusable controls inside the popover instead of jumping out to buttons behind it. If the popover has no focusable children, focus is not trapped. When the popover closes, focus returns to the trigger that opened it (as long as that trigger is still in the scene and can receive focus).
+
+Clicking a trigger is still allowed while focus is trapped. If the popover stays open after the click, focus returns to its content when the button is released.
 
 ## Signals and animations
 
