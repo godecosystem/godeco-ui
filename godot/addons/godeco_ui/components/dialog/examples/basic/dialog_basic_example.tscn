@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://addons/godeco_ui/components/dialog/dialog.tscn" id="1"]
 
-[node name="DialogExample" type="Control" unique_id=1124597167]
+[node name="Control" type="Control" unique_id=1124597167]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,29 +17,31 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -70.0
-offset_top = -17.5
-offset_right = 70.0
-offset_bottom = 17.5
+offset_left = -53.5
+offset_top = -15.5
+offset_right = 53.5
+offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Open menu"
 
 [node name="Dialog" parent="." unique_id=463996232 instance=ExtResource("1")]
 process_mode = 3
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -140.0
-offset_top = -90.0
-offset_right = 140.0
-offset_bottom = 90.0
+offset_left = -120.0
+offset_top = -35.0
+offset_right = 120.0
+offset_bottom = 35.0
 grow_horizontal = 2
 grow_vertical = 2
 trigger_node_paths = Array[NodePath]([NodePath("../OpenButton")])
+open = false
 
 [node name="PanelContainer" type="PanelContainer" parent="Dialog" unique_id=191999236]
 layout_mode = 1
@@ -49,16 +51,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="Dialog/PanelContainer" unique_id=1752175970]
+[node name="VBoxContainer" type="VBoxContainer" parent="Dialog/PanelContainer" unique_id=1752175970]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Dialog/PanelContainer/VBox" unique_id=453766596]
+[node name="Label" type="Label" parent="Dialog/PanelContainer/VBoxContainer" unique_id=453766596]
 layout_mode = 2
-size_flags_vertical = 0
 text = "Pause menu"
 
-[node name="Resume" type="Button" parent="Dialog/PanelContainer/VBox" unique_id=672682587]
+[node name="Resume" type="Button" parent="Dialog/PanelContainer/VBoxContainer" unique_id=672682587]
 layout_mode = 2
 text = "Resume"
 
-[connection signal="pressed" from="Dialog/PanelContainer/VBox/Resume" to="Dialog" method="dismiss"]
+[connection signal="pressed" from="Dialog/PanelContainer/VBoxContainer/Resume" to="Dialog" method="dismiss"]

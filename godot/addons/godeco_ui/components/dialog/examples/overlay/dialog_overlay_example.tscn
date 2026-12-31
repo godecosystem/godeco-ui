@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dsr5phkg6gjda" path="res://addons/godeco_ui/components/dialog/examples/overlay/dialog_overlay_example.gd" id="1"]
 [ext_resource type="PackedScene" path="res://addons/godeco_ui/components/dialog/dialog.tscn" id="2"]
 
-[node name="DialogOverlayExample" type="Control" unique_id=1763475825]
+[node name="Control" type="Control" unique_id=1763475825]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -53,15 +53,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -140.0
-offset_top = -90.0
-offset_right = 140.0
-offset_bottom = 90.0
+offset_left = -120.0
+offset_top = -35.0
+offset_right = 120.0
+offset_bottom = 35.0
 grow_horizontal = 2
 grow_vertical = 2
 trigger_node_paths = Array[NodePath]([NodePath("../OpenButton")])
 
-[node name="Panel" type="PanelContainer" parent="Dialog" unique_id=55784689]
+[node name="PanelContainer" type="PanelContainer" parent="Dialog" unique_id=55784689]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -69,15 +69,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="Dialog/Panel" unique_id=378418698]
+[node name="VBoxContainer" type="VBoxContainer" parent="Dialog/PanelContainer" unique_id=378418698]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Dialog/Panel/VBox" unique_id=667349546]
+[node name="Label" type="Label" parent="Dialog/PanelContainer/VBoxContainer" unique_id=667349546]
 layout_mode = 2
 text = "Dialog with backdrop"
 
-[node name="Close" type="Button" parent="Dialog/Panel/VBox" unique_id=1444093360]
+[node name="Close" type="Button" parent="Dialog/PanelContainer/VBoxContainer" unique_id=1444093360]
 layout_mode = 2
 text = "Close"
 
-[connection signal="pressed" from="Dialog/Panel/VBox/Close" to="Dialog" method="dismiss"]
+[connection signal="pressed" from="Dialog/PanelContainer/VBoxContainer/Close" to="Dialog" method="dismiss"]
