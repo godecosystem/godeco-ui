@@ -183,6 +183,7 @@ var _path_triggers: Array[Control] = []
 var _trigger_containers: Array[Control] = []
 var _explicit_triggers: Array[Control] = []
 var _explicit_containers: Array[Control] = []
+var _keyboard_focused_trigger: Control
 var _transition_generation: int = 0
 var _notifying_before_open: bool = false
 var _notifying_before_close: bool = false
@@ -288,9 +289,6 @@ func _input(event: InputEvent) -> void:
 		if is_instance_valid(owner) and owner._is_point_in_trigger_or_content(_bridge_handoff_position):
 			return
 
-	if _active_trigger != null and is_instance_valid(_active_trigger) and _active_trigger.has_focus():
-		return
-
 	if _is_effectively_hovered():
 		return
 
@@ -311,6 +309,7 @@ func _exit_tree() -> void:
 	_cancel_pending_transition()
 	_disconnect_position_node()
 	_unbind_tooltip_control_signals(self)
+	_keyboard_focused_trigger = null
 	_state = State.CLOSED
 	set_process_input(false)
 	hide()
@@ -735,11 +734,14 @@ func _on_trigger_unhovered(_trigger: Control) -> void:
 func _on_trigger_focused(trigger: Control) -> void:
 	if disabled or not _is_trigger_eligible(trigger):
 		return
+	_keyboard_focused_trigger = trigger
 	_cancel_bridge_handoff()
 	_activate_hovered_trigger(trigger)
 
 
 func _on_trigger_unfocused(_trigger: Control) -> void:
+	if _keyboard_focused_trigger == _trigger:
+		_keyboard_focused_trigger = null
 	if not _is_effectively_hovered():
 		_request_close(-1.0, false)
 
@@ -750,6 +752,8 @@ func _on_trigger_gui_input(event: InputEvent, trigger: Control) -> void:
 	var mouse_event: InputEventMouseButton = event as InputEventMouseButton
 	if not mouse_event.pressed:
 		return
+	# Mouse clicks retain button focus, but must not pin the tooltip open.
+	_keyboard_focused_trigger = null
 	_set_active_trigger(trigger)
 	if close_on_click and _opened:
 		_cancel_pending_transition()
@@ -757,6 +761,8 @@ func _on_trigger_gui_input(event: InputEvent, trigger: Control) -> void:
 
 
 func _on_trigger_tree_exiting(trigger: Control) -> void:
+	if _keyboard_focused_trigger == trigger:
+		_keyboard_focused_trigger = null
 	_registration_sources.erase(trigger)
 	_remove_trigger(trigger)
 
@@ -868,7 +874,7 @@ func _is_effectively_hovered() -> bool:
 	if _active_trigger == null or not is_instance_valid(_active_trigger):
 		return _is_any_nested_tooltip_hovered()
 	var trigger_eligible: bool = _is_trigger_eligible(_active_trigger)
-	if trigger_eligible and _active_trigger.has_focus():
+	if trigger_eligible and _active_trigger == _keyboard_focused_trigger and _active_trigger.has_focus():
 		return true
 
 	var mouse_pos: Vector2 = get_global_mouse_position()
