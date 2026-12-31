@@ -115,8 +115,7 @@ func _check_interactions() -> void:
 	_press_action("ui_accept")
 	_check(popover.open, "Keyboard activation of a button trigger must open the popover.")
 	popover.dismiss()
-	_click(trigger)
-	await process_frame
+	await _click_over_frames(trigger)
 	var content: Control = popover.get_child(0) as Control
 	var first: Button = content.get_child(0) as Button
 	var second: Button = content.get_child(1) as Button
@@ -133,14 +132,14 @@ func _check_interactions() -> void:
 	await process_frame
 	_check(root.gui_get_focus_owner() == first, "Programmatic focus outside must be trapped.")
 
-	_click(trigger)
-	await process_frame
-	_check(not popover.open, "Clicking the active trigger again must close the popover.")
+	await _click_over_frames(trigger)
+	_check(not popover.open, "Clicking the active trigger across frames must close the popover with focus trapping enabled.")
 	_check(root.gui_get_focus_owner() == trigger, "Closing must restore trigger focus.")
 	popover.cycle_open_trigger = false
 	_click(trigger)
-	_click(trigger)
+	await _click_over_frames(trigger)
 	_check(popover.open, "Disabling trigger cycling must keep the popover open on another click.")
+	_check(root.gui_get_focus_owner() == first, "Focus must return inside after a trigger press that keeps the popover open.")
 	popover.cycle_open_trigger = true
 	_outside_presses = 0
 	_click(outside)
@@ -260,7 +259,7 @@ func _check_registration() -> void:
 	await process_frame
 	await process_frame
 	_check(popover.global_position.is_equal_approx(old_position + Vector2(20, 10)), "The popover must follow a moving custom anchor.")
-	_click(second)
+	await _click_over_frames(second)
 	_check(popover.open and popover.get_active_trigger() == second, "Another trigger should switch an open popover.")
 	_check(popover.global_position.is_equal_approx(popover.compute_position(anchor)), "Switching triggers must retain the custom anchor.")
 	popover.trigger_node_paths = [NodePath("..")]
@@ -404,6 +403,19 @@ func _click(control: Control, button_index: MouseButton = MOUSE_BUTTON_LEFT) -> 
 		event.position = point
 		event.global_position = point
 		root.push_input(event, true)
+
+
+func _click_over_frames(control: Control) -> void:
+	var point: Vector2 = control.get_global_rect().get_center()
+	for pressed: bool in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = pressed
+		event.position = point
+		event.global_position = point
+		root.push_input(event, true)
+		await process_frame
+		await process_frame
 
 
 func _action(action_name: StringName) -> void:

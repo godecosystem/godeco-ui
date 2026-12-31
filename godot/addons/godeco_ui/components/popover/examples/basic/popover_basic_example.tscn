@@ -1,40 +1,32 @@
 [gd_scene format=3 uid="uid://bc1w5ygta58jx"]
 
-[ext_resource type="PackedScene" path="res://addons/godeco_ui/components/popover/popover.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://d1fsvf2t3bd66" path="res://addons/godeco_ui/components/popover/popover.tscn" id="1"]
 
-[node name="PopoverExample" type="Control" unique_id=1024750466]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Trigger" type="Button" parent="." unique_id=867841914]
-layout_mode = 1
+[node name="Button" type="Button" unique_id=867841914]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -70.0
-offset_top = -20.0
-offset_right = 70.0
-offset_bottom = 20.0
+offset_left = -63.5
+offset_top = -15.5
+offset_right = 63.5
+offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Open popover"
 
-[node name="GodecoUiPopover" parent="Trigger" unique_id=465756806 instance=ExtResource("1")]
+[node name="GodecoUiPopover" parent="." unique_id=465756806 instance=ExtResource("1")]
+visible = true
 layout_mode = 0
 offset_left = 576.0
-offset_top = 348.0
+offset_top = 343.5
 offset_right = 576.0
-offset_bottom = 348.0
+offset_bottom = 343.5
 current_trigger_index = 0
 open = true
 
-[node name="Content" type="PanelContainer" parent="Trigger/GodecoUiPopover" unique_id=198239254]
+[node name="PanelContainer" type="PanelContainer" parent="GodecoUiPopover" unique_id=198239254]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 0
 anchor_left = 0.5
@@ -43,17 +35,17 @@ offset_left = -110.0
 offset_right = 110.0
 offset_bottom = 93.0
 
-[node name="VBox" type="VBoxContainer" parent="Trigger/GodecoUiPopover/Content" unique_id=1275413092]
+[node name="VBoxContainer" type="VBoxContainer" parent="GodecoUiPopover/PanelContainer" unique_id=1275413092]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Trigger/GodecoUiPopover/Content/VBox" unique_id=1505522984]
+[node name="Label" type="Label" parent="GodecoUiPopover/PanelContainer/VBoxContainer" unique_id=1505522984]
 layout_mode = 2
 text = "Popover content"
 
-[node name="FirstAction" type="Button" parent="Trigger/GodecoUiPopover/Content/VBox" unique_id=1860966054]
+[node name="FirstAction" type="Button" parent="GodecoUiPopover/PanelContainer/VBoxContainer" unique_id=1860966054]
 layout_mode = 2
 text = "First action"
 
-[node name="SecondAction" type="Button" parent="Trigger/GodecoUiPopover/Content/VBox" unique_id=1146796264]
+[node name="SecondAction" type="Button" parent="GodecoUiPopover/PanelContainer/VBoxContainer" unique_id=1146796264]
 layout_mode = 2
 text = "Second action"

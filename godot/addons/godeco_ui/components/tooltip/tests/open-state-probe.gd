@@ -67,6 +67,7 @@ func _run() -> void:
 	_check(tooltip.open and tooltip.is_processing_input(), "Reopening in before_close must preserve the open tooltip.")
 	tooltip.dismiss(0.0)
 	trigger.queue_free()
+	await _probe_mouse_focus()
 
 	if _failures.is_empty():
 		print("Tooltip open state probe passed.")
@@ -74,6 +75,61 @@ func _run() -> void:
 		for failure: String in _failures:
 			push_error(failure)
 	quit(0 if _failures.is_empty() else 1)
+
+
+func _probe_mouse_focus() -> void:
+	root.size = Vector2i(640, 480)
+	var trigger := Button.new()
+	trigger.position = Vector2(100, 100)
+	trigger.size = Vector2(80, 40)
+	var tooltip := GodecoUiTooltip.new()
+	var content := Control.new()
+	content.custom_minimum_size = Vector2(80, 40)
+	tooltip.add_child(content)
+	trigger.add_child(tooltip)
+	root.add_child(trigger)
+	await process_frame
+
+	_move_mouse(trigger.get_global_rect().get_center())
+	var click := InputEventMouseButton.new()
+	click.position = trigger.get_global_rect().get_center()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	root.push_input(click, true)
+	click = click.duplicate()
+	click.pressed = false
+	root.push_input(click, true)
+	_check(trigger.has_focus() and tooltip.open, "Clicking should focus the trigger without dismissing by default.")
+	_move_mouse(Vector2(500, 400))
+	await process_frame
+	_check(not tooltip.open, "Moving away after a click must close the tooltip despite retained focus.")
+	_check(trigger.has_focus(), "Closing the tooltip must not remove button focus.")
+
+	trigger.release_focus()
+	trigger.grab_focus()
+	_check(tooltip.open, "Keyboard or gamepad focus must still open the tooltip.")
+	_move_mouse(Vector2(510, 400))
+	await process_frame
+	_check(tooltip.open, "Keyboard or gamepad focus must keep the tooltip open when the mouse moves away.")
+	trigger.release_focus()
+	_check(not tooltip.open, "Losing keyboard or gamepad focus must close an unhovered tooltip.")
+
+	tooltip.close_on_click = true
+	_move_mouse(trigger.get_global_rect().get_center())
+	click.pressed = true
+	root.push_input(click, true)
+	_check(not tooltip.open, "close_on_click must still dismiss immediately.")
+	click = click.duplicate()
+	click.pressed = false
+	root.push_input(click, true)
+	trigger.queue_free()
+	await process_frame
+
+
+func _move_mouse(position: Vector2) -> void:
+	var motion := InputEventMouseMotion.new()
+	motion.position = position
+	root.push_input(motion, true)
 
 
 func _on_open_changed(value: bool, tooltip: GodecoUiTooltip) -> void:

@@ -84,6 +84,7 @@ var _container_sources: Dictionary[Control, Array] = {}
 var _path_triggers: Array[Control] = []
 var _explicit_triggers: Array[Control] = []
 var _explicit_containers: Array[Control] = []
+var _pressed_trigger: BaseButton
 var _parent_popover: GodecoUiPopover
 var _transition_generation: int = 0
 var _before_open_emitting: bool = false
@@ -135,6 +136,7 @@ func _exit_tree() -> void:
 	OverlayStack.remove(self)
 	_open_popovers.erase(self)
 	_opened = false
+	_pressed_trigger = null
 	_parent_popover = null
 	set_process_input(false)
 	hide()
@@ -373,7 +375,10 @@ func _add_trigger_source(trigger: Control, source: Variant) -> bool:
 	if not _triggers.has(trigger):
 		_triggers.append(trigger)
 		if trigger is BaseButton:
-			(trigger as BaseButton).pressed.connect(_on_trigger_activated.bind(trigger))
+			var button: BaseButton = trigger as BaseButton
+			button.pressed.connect(_on_trigger_activated.bind(trigger))
+			button.button_down.connect(_on_trigger_button_down.bind(button))
+			button.button_up.connect(_on_trigger_button_up.bind(button))
 		else:
 			trigger.gui_input.connect(_on_trigger_input.bind(trigger))
 		trigger.tree_exiting.connect(_on_trigger_exiting.bind(trigger))
@@ -400,6 +405,10 @@ func _unbind_trigger(trigger: Control) -> void:
 		var button: BaseButton = trigger as BaseButton
 		if button.pressed.is_connected(_on_trigger_activated):
 			button.pressed.disconnect(_on_trigger_activated)
+		if button.button_down.is_connected(_on_trigger_button_down):
+			button.button_down.disconnect(_on_trigger_button_down)
+		if button.button_up.is_connected(_on_trigger_button_up):
+			button.button_up.disconnect(_on_trigger_button_up)
 	elif trigger.gui_input.is_connected(_on_trigger_input):
 		trigger.gui_input.disconnect(_on_trigger_input)
 	if trigger.tree_exiting.is_connected(_on_trigger_exiting):
@@ -408,6 +417,8 @@ func _unbind_trigger(trigger: Control) -> void:
 
 func _remove_trigger(trigger: Control) -> void:
 	var was_active: bool = _active_trigger == trigger
+	if _pressed_trigger == trigger:
+		_pressed_trigger = null
 	_unbind_trigger(trigger)
 	_triggers.erase(trigger)
 	_path_triggers.erase(trigger)
@@ -431,6 +442,16 @@ func _on_trigger_input(event: InputEvent, trigger: Control) -> void:
 			_on_trigger_activated(trigger)
 	elif event.is_action_pressed("ui_accept") and not event.is_echo():
 		_on_trigger_activated(trigger)
+
+
+func _on_trigger_button_down(trigger: BaseButton) -> void:
+	_pressed_trigger = trigger
+
+
+func _on_trigger_button_up(trigger: BaseButton) -> void:
+	if _pressed_trigger == trigger:
+		_pressed_trigger = null
+		call_deferred("_enforce_focus")
 
 
 func _on_trigger_activated(trigger: Control) -> void:
@@ -699,6 +720,9 @@ func _enforce_focus() -> void:
 	if not _opened or not trap_focus or not is_inside_tree() or _topmost() != self:
 		return
 	var focused: Control = get_viewport().gui_get_focus_owner()
+	# Moving focus before release cancels a BaseButton's pending activation.
+	if is_instance_valid(_pressed_trigger) and focused == _pressed_trigger:
+		return
 	if is_instance_valid(focused) and is_instance_valid(_primary_child) and (focused == _primary_child or _primary_child.is_ancestor_of(focused)):
 		return
 	_focus_first()
